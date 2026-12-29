@@ -1,0 +1,26 @@
+---
+layout: academic
+---
+<article class="paper">
+  <a class="back" href="{{ '/publications/' | relative_url }}#{{ page.record_id }}">← All publications</a>
+  <h1>{{ page.title | escape }}</h1>
+  {% if page.status == 'published' %}
+    {% include publication-info.html work=page detail=true %}
+    <h2>{% if page.record_id == 'stress-stiffness-anisotropies' %}Summary{% else %}Abstract{% endif %}</h2>
+  {% else %}
+    <p class="status">{% include manuscript-status.html work=page journal=true %}</p>
+    {% include publication-info.html work=page detail=true %}
+  {% endif %}
+  <div class="prose">{{ content }}</div>
+  {% assign media = site.data.featured-research | where: 'publication_id', page.record_id | first %}
+  {% if media.poster or media.preview %}
+    <div class="section-title">
+      <h2>{{ media.figure_title | default: 'Figure' | escape }}</h2>
+      {% if page.status == 'published' and media.video %}{% include video-link.html item=media work=page %}{% endif %}
+    </div>
+    {% include research-image.html item=media work=page %}
+    {% if page.status != 'published' %}
+      <p class="figure-note">Preview only. The full figure is not available before publication.</p>
+    {% elsif media.figure_note %}<p class="figure-note">{{ media.figure_note | escape }}</p>{% endif %}
+  {% endif %}
+</article>

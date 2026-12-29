@@ -1,0 +1,21 @@
+{% assign work = include.work %}
+{% assign item = site.data.featured-research | where: 'publication_id', work.record_id | first %}
+<article class="feature" id="{{ work.record_id }}" aria-labelledby="{{ work.record_id }}-title">
+  <div class="feature-title">
+    <h3 id="{{ work.record_id }}-title"><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+    {% if work.authors %}<p class="authors">{% include publication-authors.html paper=work %}</p>{% endif %}
+    <p class="journal">
+      {% if work.status == 'published' %}{{ work.venue | escape }} <span>·</span> {{ work.year }}
+      {% else %}{% include manuscript-status.html work=work journal=true %}{% endif %}
+    </p>
+  </div>
+  {% include research-image.html work=work item=item reserve=true %}
+  {% if item.summary %}<p class="finding">{{ item.summary | escape }}</p>{% endif %}
+  {% if work.status == 'published' %}
+    <div class="actions">
+      <a href="{{ work.paperurl }}" aria-label="Paper at DOI {{ work.doi }}">Paper ↗</a>
+      {% if work.data_url %}<a href="{{ work.data_url }}">Data ↗</a>{% endif %}
+      {% if item.video %}{% include video-link.html work=work item=item %}{% endif %}
+    </div>
+  {% endif %}
+</article>

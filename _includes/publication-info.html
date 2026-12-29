@@ -1,0 +1,14 @@
+{% assign article = include.work %}
+{% if article.authors %}<p class="authors">{% include publication-authors.html paper=article full=include.detail %}</p>{% endif %}
+{% if include.detail and article.corresponding_authors %}<p class="author-key">* Corresponding author</p>{% endif %}
+{% if article.status == 'published' %}
+  {% capture publication_details %}{{ article.venue }}, {{ article.volume }}{% if article.issue %}({{ article.issue }}){% endif %}{% if article.pages %}, {{ article.pages }}{% elsif article.article_number %}, Article {{ article.article_number }}{% endif %}{% endcapture %}
+  {% capture citation %}{{ article.authors }} ({{ article.year }}). {{ article.title }}. {{ publication_details }}. https://doi.org/{{ article.doi }}{% endcapture %}
+  <p class="venue">{{ publication_details | escape }}{% if include.detail %} · {{ article.year }}{% endif %}</p>
+  <div class="actions">
+    <a href="https://doi.org/{{ article.doi }}"{% unless include.detail %} aria-label="Paper at DOI {{ article.doi }}"{% endunless %}>{% if include.detail %}doi.org/{{ article.doi }}{% else %}Paper{% endif %} ↗</a>
+    {% if article.pdfurl %}<a href="{{ article.pdfurl | relative_url }}">PDF ↗</a>{% endif %}
+    {% if article.data_url %}<a href="{{ article.data_url }}">Data ↗</a>{% endif %}
+    <button type="button" data-copy="{{ citation | escape }}" hidden>Copy citation</button>
+  </div>
+{% endif %}

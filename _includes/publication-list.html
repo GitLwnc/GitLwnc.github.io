@@ -1,24 +1,30 @@
-{% assign publication_records = site.publications | sort: 'display_order' %}
-{% assign published = publication_records | where: 'status', 'published' %}
-{% assign under_review = publication_records | where: 'status', 'under_review' %}
-{% assign in_preparation = publication_records | where: 'status', 'in_preparation' %}
-<p class="publication-author-key">Bold: Yuhan Yang; *: Corresponding author.</p>
-<h3 class="publication-group-title" id="published-papers-title">Published Papers</h3>
-<ol class="publication-list-v2" aria-labelledby="published-papers-title">
-  {% for paper in published %}
-  <li class="publication-row-v2" data-publication-status="published" data-publication-id="{{ paper.record_id }}">
-    <span class="publication-row-v2__number" aria-hidden="true">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
-    {% include publication-citation.html paper=paper %}
-  </li>
+{% if published.size > 0 %}
+<section data-group="published" aria-labelledby="published">
+  <h2 class="visually-hidden" id="published">Published articles</h2>
+  {% for year in years %}
+    {% for work in year.items %}
+      <article id="{{ work.record_id }}" class="entry" data-record data-doi="{{ work.doi }}">
+        <time datetime="{{ work.year }}">{{ work.year }}</time>
+        <div>
+          <h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+          {% include publication-info.html work=work %}
+        </div>
+      </article>
+    {% endfor %}
   {% endfor %}
-</ol>
-<h3 class="publication-group-title" id="manuscripts-title">Manuscripts</h3>
-{% assign manuscripts = under_review | concat: in_preparation %}
-<ol class="publication-list-v2" aria-labelledby="manuscripts-title">
-  {% for paper in manuscripts %}
-  <li class="publication-row-v2" data-publication-status="{{ paper.status }}" data-publication-id="{{ paper.record_id }}">
-    <span class="publication-row-v2__number" aria-hidden="true">M{{ forloop.index }}</span>
-    {% include publication-citation.html paper=paper %}
-  </li>
+</section>
+{% endif %}
+{% if manuscripts.size > 0 %}
+<section data-group="manuscripts" aria-labelledby="manuscripts">
+  <div class="section-title"><h2 id="manuscripts">Manuscripts</h2></div>
+  {% for work in manuscripts %}
+    <article class="entry draft" id="{{ work.record_id }}" data-record>
+      <span class="status">{% include manuscript-status.html work=work journal=true %}</span>
+      <div>
+        <h3><a href="{{ work.url | relative_url }}">{{ work.title | escape }}</a></h3>
+        {% include publication-info.html work=work %}
+      </div>
+    </article>
   {% endfor %}
-</ol>
+</section>
+{% endif %}

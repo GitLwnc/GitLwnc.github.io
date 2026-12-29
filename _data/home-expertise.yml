@@ -1,20 +1,26 @@
 # Research expertise drawn from published work, Ph.D. research and KAIST visiting research.
-- title: Experimental Methods
+- title: Experimental Skills
   skills:
-    - Fracture Toughness Testing
-    - Digital Image Correlation (DIC)
-    - High-Speed Imaging
+    - Fracture toughness testing
+    - Digital image correlation (DIC)
+    - High-speed imaging
     - Micro-PIV
-    - Microstructural Characterization (MIP, SEM, SAXS)
+    - Microstructural characterization (MIP, SEM, SAXS)
+    - Small-angle neutron scattering (SANS)
+    - Bender element testing
+    - Microfluidic chips
 - title: Theory & Analysis
   skills:
-    - Fracture Mechanics
-    - Unsaturated Soil Mechanics
-    - Fractal & Scaling Analysis
-    - Percolation & Critical Phenomena
-    - Interfacial Mechanics
-- title: Numerical Modelling
+    - Fracture mechanics
+    - Unsaturated soil mechanics
+    - Fractal and scaling analysis
+    - Percolation and critical phenomena
+    - Interfacial mechanics
+    - Critical state soil mechanics
+- title: Numerical Modeling
   skills:
-    - Phase-Field Fracture Modelling
-    - Finite Element Method (FEM)
-    - Discrete Element Method (DEM)
+    - Phase-field fracture modeling
+    - Finite element method (FEM)
+    - Discrete element method (DEM)
+- title: Programming & Software
+  skills: [Python, C, MATLAB, YADE, ANSYS, PLAXIS, ParaView, COMSOL, Microcontrollers]

@@ -1,11 +1,38 @@
 ---
-layout: archive
-title: "Publications"
+layout: academic
+title: Publications
+description: "Journal articles and manuscripts by Yuhan Yang on clay desiccation, unsaturated soil mechanics, fracture toughness and sand anisotropy."
 permalink: /publications/
-author_profile: true
+author_profile: false
 ---
-
-{% if site.author.googlescholar %}
-  <p>You can also find my articles on <a href="{{ site.author.googlescholar }}">Google Scholar</a>.</p>
-{% endif %}
+{% include publication-groups.html %}
+<header class="page-heading">
+  <h1>{{ page.title }}</h1>
+  <p class="publication-stats">
+    <span>{{ published.size }} published {% if published.size == 1 %}article{% else %}articles{% endif %}</span>
+    {% if submitted.size > 0 %}<span>{{ submitted.size }} submitted</span>{% endif %}
+    {% if review.size > 0 %}<span>{{ review.size }} under review</span>{% endif %}
+    {% if preparation.size > 0 %}<span>{{ preparation.size }} in preparation</span>{% endif %}
+  </p>
+</header>
+<div class="tools" hidden>
+  <div class="toolbar">
+    <div class="filters" role="group" aria-label="Filter by publication type">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="published" aria-pressed="false">Published</button>
+      <button type="button" data-filter="manuscripts" aria-pressed="false">Manuscripts</button>
+    </div>
+    <button class="search-toggle" type="button" aria-expanded="false" aria-controls="search-field" aria-label="Search publications">
+      <svg width="17" height="17" aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><span>Search</span>
+    </button>
+  </div>
+  <div hidden id="search-field">
+    <input type="search" aria-label="Search title, author, journal, year or DOI" placeholder="Search by title, author, journal, year or DOI" autocomplete="off">
+  </div>
+</div>
+<div class="legend">
+  <span class="legend-key"><span><strong>Yang, Y.</strong> = Yuhan Yang</span> <span>* Corresponding author</span></span>
+  <output aria-live="polite"></output>
+</div>
 {% include publication-list.html %}
+<p class="no-results" hidden>No matching publications. <button type="button">Clear search and filters</button></p>

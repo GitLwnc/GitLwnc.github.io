@@ -1,22 +1,21 @@
-{% include base_path %}
-<section class="hero-v2" aria-labelledby="hero-title">
-  <div class="site-shell hero-v2__grid">
-    <div class="hero-v2__portrait-wrap">
-      <img class="hero-v2__portrait" src="{{ base_path }}/images/profile/yuhan-hero-alps.jpg" alt="Portrait of Yuhan Yang in the Alps">
-    </div>
-
-    <div class="hero-v2__content">
-      <h1 id="hero-title">Yuhan Yang</h1>
-      <div class="hero-v2__credentials" aria-label="Academic background">
-        <p>Ph.D. Candidate · Geotechnical Engineering, Hunan University · <span class="hero-v2__date">Expected December 2026</span></p>
-        <p>Visiting Ph.D. Researcher · Mechanical Engineering, KAIST · <span class="hero-v2__date">2025–2026</span></p>
-        <p class="hero-v2__supervisors">Ph.D. supervisor: Prof. <a href="https://chaozhanghnu.github.io/">Chao Zhang</a> · KAIST supervisor: Prof. <a href="https://fil.kaist.ac.kr/">Hyoungsoo Kim</a></p>
-      </div>
-      <div class="hero-v2__bio">
-        <p>My doctoral research focuses on desiccation cracking and the hydro-mechanical behavior of variably saturated clayey soils.</p>
-        <p>I have published five first-author papers in peer-reviewed journals, including <em>Géotechnique</em> and <em>Physical Review E</em>.</p>
-        <p>My broader research interests include fracture in other porous media and soft materials, as well as the implications of soil desiccation cracking for engineering and geoscience.</p>
-      </div>
-    </div>
+<section class="intro" aria-labelledby="name">
+  <h1 id="name" aria-label="{{ site.name }}, Ph.D.">{{ site.name }}<span><span class="comma">, </span>Ph.D.</span></h1>
+  {% assign talk = site.data.home-activities.cards | where: 'id', 'ksme-2025' | first %}
+  <div class="portrait">
+    <img src="{{ talk.image | relative_url | replace: ' ', '%20' }}" width="1707" height="1280" fetchpriority="high" alt="{{ talk.image_alt | escape }}">
+  </div>
+  <div class="bio">
+    <p>My doctoral research combined unsaturated soil mechanics and fracture mechanics to investigate suction-dependent fracture toughness and desiccation cracking in clayey soils. <strong>I am seeking a postdoctoral position.</strong> My broader interests include fracture in other porous media and soft materials, as well as the implications of desiccation cracking for engineering and geoscience.</p>
+    <p>I earned my Ph.D. in Civil Engineering at <a href="{{ '/cv/#education' | relative_url }}">Hunan University</a> in December 2026 under the supervision of <a href="{{ site.data.cv.advisors.hunan }}">Prof.&nbsp;Chao Zhang</a>. From September 2025 to March 2026, I was a visiting doctoral researcher in Mechanical Engineering at <a href="{{ '/cv/#visiting-research' | relative_url }}">KAIST</a>, advised by <a href="{{ site.data.cv.advisors.kaist }}">Prof.&nbsp;Hyoungsoo Kim</a>.</p>
+  </div>
+  <div class="contacts">
+    <a class="cv-link" href="{{ '/cv/' | relative_url }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8ZM14 3v5h5M9 12h6m-6 4h5"/></svg>View CV
+    </a>
+    <a href="mailto:{{ site.author.email }}">
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{{ site.author.email }}
+    </a>
+    <a href="{{ site.author.researchgate }}">ResearchGate ↗</a>
+    <a href="https://github.com/{{ site.author.github }}">GitHub ↗</a>
   </div>
 </section>

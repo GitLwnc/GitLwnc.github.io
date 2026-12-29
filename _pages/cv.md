@@ -1,199 +1,122 @@
 ---
-layout: archive
-title: "CV"
+layout: academic
+title: Curriculum Vitae
+description: "Education, research experience, selected papers, patents and presentations by Yuhan Yang, Ph.D. in Civil Engineering."
 permalink: /cv/
-author_profile: true
+author_profile: false
 redirect_from:
   - /resume
 ---
+<header class="page-heading">
+  <div class="heading-row">
+    <h1>{{ page.title }}</h1>
+    <button class="print" type="button" hidden>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9V3h12v6M6 17H3V9h18v8h-3M6 14h12v7H6zM17 11.5h1"/></svg>Print CV
+    </button>
+  </div>
+  <p class="identity">
+    <span>{{ site.name }}, Ph.D.</span>
+    <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+  </p>
+</header>
 
-{% include base_path %}
+<nav aria-label="CV sections" class="contents">
+  <a href="#education">Education</a>
+  <a href="#experience">Research</a>
+  <a href="#skills">Skills</a>
+  <a href="#publications">Publications</a>
+  <a href="#patents">Patents</a>
+  <a href="#talks">Talks</a>
+  <a href="#honors">Honors</a>
+</nav>
 
-Education and Qualifications
-======
-* **Ph.D in Civil Engineering ([ARWU Top 15 Academic Subjects Worldwide](https://www.shanghairanking.com/rankings/gras/2023/RS0211)), Hunan University, China**, Sep. 2021 - Present
+<section class="cv-block" id="education">
+  <div class="section-title"><h2>Education &amp; Training</h2></div>
+  <div class="degree">
+    <div><h3>Hunan University</h3><span>Sep 2021 – Dec 2026</span></div>
+    <p>Ph.D. in Civil Engineering · Changsha, China</p>
+    <p>Doctoral advisor · <a href="{{ site.data.cv.advisors.hunan }}">Prof. Chao Zhang</a></p>
+  </div>
+  <div class="degree" id="visiting-research">
+    <div><h3>KAIST</h3><span>Sep 2025 – Mar 2026</span></div>
+    <p>Visiting doctoral researcher in Mechanical Engineering · Daejeon, South Korea</p>
+    <p>Visiting research advisor · <a href="{{ site.data.cv.advisors.kaist }}">Prof. Hyoungsoo Kim</a> · Supported by the China Scholarship Council</p>
+    <p>Crack suppression in drying colloidal suspensions on slippery substrates. <a href="{{ '/images/activities/kaist-joint-training.jpg' | relative_url }}" data-view="image" data-caption="KAIST, Daejeon">Photo</a></p>
+  </div>
+  <div class="degree">
+    <div><h3>Hunan University</h3><span>Sep 2017 – Jun 2021</span></div>
+    <p>B.S. in Civil Engineering · Changsha, China</p>
+    <p>GPA 3.77/4.00 · Ranked 6th of 43</p>
+  </div>
+</section>
 
-  Core-curriculum: Numerical Analysis, Rock and Soil Dynamics, Advanced Soil Mechanics.
+<section class="cv-block" id="experience">
+  <div class="section-title"><h2>Research Experience</h2><a href="{{ '/research/' | relative_url }}">Research overview →</a></div>
+  <h3>Project leadership</h3>
+  <dl class="timeline">
+    {% for project in site.data.cv.lead %}
+      <div>
+        <dt>{{ project.dates }}</dt>
+        <dd>{{ project.topic }}
+          {% if project.paper %}{% assign work = site.publications | where: 'record_id', project.paper | first %}<a href="{{ work.url | relative_url }}">Paper</a>{% endif %}
+          {% for asset in project.media %}
+            <a href="{{ asset.url | relative_url | replace: ' ', '%20' }}" data-view="{{ asset.kind }}" data-caption="{{ project.topic | escape }}">{{ asset.label }}</a>
+          {% endfor %}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+  <h3>Collaborative projects</h3>
+  <dl class="timeline">
+    {% for item in site.data.cv.collaborative %}<div><dt>{{ item.dates }}</dt><dd>{{ item.topic }}</dd></div>{% endfor %}
+  </dl>
+</section>
 
-* **Joint Doctoral Research Training in Mechanical Engineering with KAIST (No.53 in QS World University Rankings 2025), Daejeon, South Korea**, Sep. 2025 - Mar. 2026, supported by China Scholarship Council (CSC).
+<section class="cv-block" id="skills">
+  <div class="section-title"><h2>Research Skills</h2></div>
+  <dl class="timeline">
+    {% for group in site.data.home-expertise %}
+      <div><dt>{{ group.title }}</dt><dd>{{ group.skills | join: ' · ' }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
 
-  Research topic: Cracking in drying colloidal.
-  
-* **B.S. in Civil Engineering ([ARWU Top 15 Academic Subjects Worldwide](https://www.shanghairanking.com/rankings/gras/2023/RS0211)), Hunan University, China**, Sep. 2017 - Jun. 2021
+<section class="cv-block" id="publications">
+  <div class="section-title"><h2>Selected Publications</h2><a href="{{ '/publications/' | relative_url }}">All publications →</a></div>
+  {% assign selected = site.data.featured-research | where: 'selected_for_cv', true %}
+  {% for feature in selected %}
+    {% assign work = site.publications | where: 'record_id', feature.publication_id | first %}
+    <p class="reference">{% include publication-citation.html paper=work %}</p>
+  {% endfor %}
+  <p class="note">* Corresponding author</p>
+</section>
 
-  Core curriculum: Advanced Mathematics, Theory of Elasticity, Mechanics of Materials, Fluid Mechanics, Soil Mechanics, Structural Mechanics.
+<section class="cv-block" id="patents">
+  <div class="section-title"><h2>Patents</h2></div>
+  <dl class="timeline">
+    <div><dt>Jun 2024</dt><dd>Apparatus for measuring soil fracture toughness at different water contents. <span>CN118090432B · Zhang, <strong>Yang</strong>, Chen</span></dd></div>
+    <div><dt>Nov 2022</dt><dd>Risk and soil type identification for autonomous excavators. <span>CN113065388B · Zhang, <strong>Yang</strong>, et al.</span></dd></div>
+  </dl>
+</section>
 
-  GPA: 3.77/4.00.          Ranking: 6/43.
+<section class="cv-block" id="talks">
+  <div class="section-title"><h2>Conference Presentations</h2></div>
+  {% assign talks = site.data.home-activities.cards | where: 'type', 'Conference Presentation' | sort: 'start' | reverse %}
+  <dl class="timeline">
+    {% for talk in talks %}
+      <div>
+        <dt>{{ talk.date }}</dt>
+        <dd><strong>{{ talk.title | escape }}</strong> · {{ talk.location }}<br>{{ talk.description | escape }}
+          {% if talk.image %}<a href="{{ talk.image | relative_url | replace: ' ', '%20' }}" data-view="image" data-caption="{{ talk.title | escape }} · {{ talk.location | escape }}" data-alt="{{ talk.image_alt | escape }}">{{ talk.media_label | default: 'Photo' }}</a>{% endif %}
+        </dd>
+      </div>
+    {% endfor %}
+  </dl>
+</section>
 
-Research Interests
-======
-Desiccation Cracking in Porous Media; Drying Process of Colloidal Material; Fracture Mechanics of Soft Matters; Unsaturated Soils Mechanics. 
-
-Publications
-======
-{% include publication-list.html %}
-
-
-Research Experience: Taking the Lead
-======
-* Thaw-indued landslide in permafrost region (Mar. 2026 ~ Present).
-
-* Modeling evolution of fracture toughness of clayey soils (Dec. 2025 ~ Present).
-
-* Suction and volume evolutions of clayey soils upon high-stress unloading and subsequent Soaking (Apr. 2025 ~ Mar. 2026).
-
-  * {% assign paper = site.publications | where: "record_id", "suction-volume-evolution" | first %}{% include publication-citation.html paper=paper %}
-
-* A new equipment for measuring fracture toughness of soil with variable water contents (Nov. 2022 ~ Oct. 2025).
-
-  * Granted national invention patent: <u>Zhang</u>, **Yang**, Chen. CN118090432B, 2024-06-28.
-  * {% assign paper = site.publications | where: "record_id", "fracture-toughness-measurement" | first %}{% include publication-citation.html paper=paper %}
-
-* Stress, and modulus anisotropies of deep-buried soil (Jul. 2023 ~ Jul. 2024).
-
-  * {% assign paper = site.publications | where: "record_id", "stress-stiffness-anisotropies" | first %}{% include publication-citation.html paper=paper %}
-
-* Role of pore heterogenity on desiccation cracking of clayey soil (May 2023 ~ Jun. 2024).
-
-  * Published paper: **Yang, Y.**, <u>Zhang, C.</u>, <u>Kim, H.</u>, & Chen, R. (2025). Nucleation-percolation transition in desiccation cracking of clay. _Physical Review E_, 111(5), L053501.
-
-* Role of substrate roughness on soil desiccation cracking (Jul. 2021 ~ Oct. 2022).
-
-  * Published paper: **Yang, Y.**, <u>Zhang, C.</u>, Gou, L., Chen, R., & Dong, Y. (2024). Role of substrate roughness in soil desiccation cracking. _Canadian Geotechnical Journal_, 61(12), 2686-2703.
-
-<div style="text-align: center;">
-  <img src="../images/SubstrateEffect2.jpg" alt="SubstrateEffect1" title="Sample" width="600" />
-</div>
-
-* Cementation effect on soil arching via discrete element method (Jan. 2021 ~ Jun. 2021).
-
-  * Soil arching is a typical stress redistribution phenomenon in soil subjected to unloading, which is crucial for designing underground structures and controlling ground deformation during construction. Yet, how the soil arching evolves in the cemented soil remains elusive. The discrete element method is utilized to simulate the trap door experiment, exploring the stress redistribution and fabric evolution in cemented sand upon unloading.
-
-<div style="text-align: center;">
-  <img src="../images/SoilArching.jpg" alt="SoilArching1" title="Soil Arching" width="500" />
-</div>
-
-
-<div style="text-align: center;">
-  <video width="500" controls>
-    <source src="../images/SoilArching.mp4" type="video/mp4">
-  </video>
-</div>
-
-* Development of algorithm and system for risk and soil type identifications in autonomous excavators (Sep. 2020 ~ Dec. 2020).
-
-  * Developing an autonomous excavator is crucial for excavation in high-risk construction environments such as the deep ocean and exo-planets, yet it faces two challenges: 1) detecting excavation risk in real-time, e.g., detecting unexpected hard rock and existing underground constructions; and 2) detecting soil types during excavation in real-time for automatically adjusting excavation strategy. To solve these problems, this work developed a new real-time algorithm based on both time- and frequency- domain analyses of acceleration signals. Moreover, an excavation experiment was conducted to determine the appropriate position of acceleration sensors and the hyperparameters of the proposed algorithm.
-
-  * Granted national invention patent: <u>Zhang</u>, **Yang**, et al. CN113065388B, 2022-11-01.
-
-<div style="text-align: center;">
-  <img src="../images/AutoExcavator1.jpg" alt="AutoExcavator1" title="Risk identification" width="450" />
-  <img src="../images/AutoExcavator2.jpg" alt="AutoExcavator2" title="Soil type identification" width="450" />
-</div>
-
-PS: **Bold** indicates me, and underline indicates my supervisor.
-
-Research Experience: Participating in
-======
-
-* Freezing-induced stress and flow in porous media (Aug. 2024 ~ Present).
-
-* Developing a swimming robot in granular media (Jul. 2024 ~ Present).
-
-* Loading collapse in clays of high expansibility (Jun. 2023 ~ Present).
-
-* Nanopore evolution in clay during drying via small-angle neutron scattering and small-angle X-ray scattering (Nov. 2022 ~ Jun. 2025).
-
-Skills
-======
-* Knowledge
-  * Unsaturated soil mechanics
-  * Fracture mechanics
-  * Fractal theory
-  * Phase transition theory
-  * Critical state soil mechanics
-* Experiment skill
-  * Digital image correlation (DIC)
-  * High-speed photography
-  * Bender element
-  * Small-angle neutron scattering (SANS) and small-angle X-ray scattering (SAXS) tests
-  * Scanning electron microscopy (SEM) test
-  * Mercury intrusion porosimetry (MIP) test
-  * Microfluidic chips
-  * Single chip microcomputer (SCM)
-* Programming & Software
-  * C language programming
-  * Python
-  * YADE (open-source software of discrete element method)
-  * Matlab
-  * ANSYS & PLAXIS (software of finite element method)
-  * Paraview
-  * COMSOL
-
-Talks
-======
-* **Flow and Transport in Permeable Media – Gordon Research Conference**, Les Diablerets, Switzerland, Jul. 2026.
-**Poster**: Clay Desiccation Cracking: Pattern, Mechanisms, and Modeling.
-  
-<div style="text-align: center;">
-  <img src="../images/activities/grc-2026-group.jpg" alt="Group photograph from the GRC 2026 material supplied by Yuhan Yang" width="1000" />
-</div>
-
-* **AGU Fall Meeting 2025**, New Orleans, Louisiana, USA (conference venue), Dec. 2025.
-**Oral presentation**: Measuring Fracture Toughness of Clayey Soils in Wide Suction Range.
-
-<div style="text-align: center;">
-  <img src="../images/activities/agu-2025-slide.jpg" alt="AGU25 oral presentation slide" width="800" />
-</div>
-
-* **80th Anniversary Conference of KSME**, High1 Grand Hotel Convention Tower, Jeongseon, South Korea, Dec. 2025.
-**Oral presentation**: Role of pore structure heterogeneity on clay desiccation cracking.
-
-<div style="text-align: center;">
-  <img src="../images/Oral presentation_ASME2026.jpg" alt="Poster" title="Poster" width="800" />
-</div>
-
-* **AGU Fall Meeting 2024**, Washington, D.C., USA, Dec. 2024.
-**Poster**: Nucleation-percolation transition in clay desiccation cracking.
-
-<div style="text-align: center;">
-  <img src="../images/activities/agu-2024-group.jpg" alt="AGU24 group photograph at the conference backdrop" width="1000" />
-</div>
-
-* **IUTAM Symposium Interface Mechanics of Complex Flows and Soft Matter**, Beijing, China, Aug. 2024.
-**Poster**: Role of substrate roughness in soil desiccation cracking.
-
-<div style="text-align: center;">
-  <img src="../images/activities/iutam-2024-group.jpg" alt="Group photograph at the 2024 IUTAM symposium in Beijing" width="600" />
-</div>
-
-* **InterPore 2024**, Qingdao, China, May 2024.
-**Oral presentation**: Role of substrate roughness in soil desiccation cracking. 
-
-<div style="text-align: center;">
-  <img src="../images/activities/interpore-2024-group.jpg" alt="Group photograph at InterPore 2024 in Qingdao" width="800" />
-</div>
-
-* **1st International Yuelu Symposium on “Geotechnical and Underground Engineering”**, Changsha, China, Jun. 2024.
-**Poster**: Fabric, stress, and modulus anisotropies of sands during high-stress oedometer test.
-
-<div style="text-align: center;">
-  <img src="../images/Poster deep soil.jpg" alt="Poster" title="Poster" width="600" />
-</div>
-
-Honors and Awards
-======
-China Scholarship Council (CSC) Overseas Study Program, May 2025.
-
-Outstanding Undergraduate Graduates of Hunan University, May 2021.
-
-First Class Scholarship of Hunan University, Nov. 2020.
-
-Merit Student of Hunan University, Nov. 2020.
-
-Champion of Hunan University Soccer League, Jun. 2019.
-
-Champion of Changsha Soccer League, Nov. 2018.
-
-Excellent Organizer of Hunan University athletic meeting, Nov. 2018.
-  
+<section class="cv-block" id="honors">
+  <div class="section-title"><h2>Honors &amp; Awards</h2></div>
+  <dl class="timeline">
+    {% for award in site.data.cv.honors %}<div><dt>{{ award.date }}</dt><dd>{{ award.title }}</dd></div>{% endfor %}
+  </dl>
+</section>

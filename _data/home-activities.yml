@@ -11,10 +11,11 @@ cards:
     image: /images/activities/kaist-joint-training.jpg
     image_alt: "Photograph supplied for the KAIST doctoral training period, showing the KAIST entrance and a visiting researcher."
   - type: Conference Presentation
+    id: ksme-2025
     title: 80th Anniversary Conference of KSME
     date: December 2025
     start: "2025-12"
-    description: "Oral presentation: Role of pore-structure heterogeneity on clay desiccation cracking."
+    description: "Oral presentation · Role of pore-structure heterogeneity on clay desiccation cracking."
     location: Jeongseon, South Korea
     venue: "High1 Grand Hotel Convention Tower, Jeongseon, Gangwon, South Korea"
     location_url: https://ksme.or.kr/Proceedings/2025a/sub09_4.asp
@@ -24,19 +25,53 @@ cards:
     title: AGU Fall Meeting 2025
     date: December 2025
     start: "2025-12"
-    description: "Oral presentation: Measuring the fracture toughness of clayey soils across a wide suction range."
+    description: "Oral presentation · Measuring the fracture toughness of clayey soils across a wide suction range."
     location: New Orleans, USA
     venue: "Conference venue: New Orleans Ernest N. Morial Convention Center, 900 Convention Center Blvd, New Orleans, LA 70130, USA"
     location_url: https://www.agu.org/annual-meeting-2025
     image: /images/activities/agu-2025-slide.jpg
-    image_alt: "Presentation slide supplied for AGU25; this is not an on-site conference photograph."
+    media_label: Slide
+    image_alt: "AGU 2025 presentation slide on measuring fracture toughness in clayey soils."
   - type: Conference Presentation
-    title: Gordon Research Conference
+    title: Gordon Research Conference on Flow and Transport in Permeable Media
     date: July 2026
     start: "2026-07"
-    description: "Poster presentation: Patterns, mechanisms, and modeling of clay desiccation cracking."
+    description: "Poster · Patterns, mechanisms, and modeling of clay desiccation cracking."
     location: Les Diablerets, Switzerland
     venue: "Les Diablerets Conference Center, Eurotel Victoria, Les Diablerets, Vaud, Switzerland"
     location_url: https://www.grc.org/flow-and-transport-in-permeable-media-conference/2026/
     image: /images/activities/grc-2026-group.jpg
     image_alt: "Group photograph supplied for the 2026 Flow and Transport in Permeable Media Gordon Research Conference in Les Diablerets."
+  - type: Conference Presentation
+    title: AGU Fall Meeting 2024
+    date: December 2024
+    start: "2024-12"
+    location: Washington, D.C., USA
+    description: "Poster · Nucleation-percolation transition in clay desiccation cracking."
+    image: /images/activities/agu-2024-group.jpg
+    image_alt: "Group photograph at the AGU 2024 meeting."
+  - type: Conference Presentation
+    title: IUTAM Symposium on Interface Mechanics of Complex Flows and Soft Matter
+    date: August 2024
+    start: "2024-08"
+    location: Beijing, China
+    description: "Poster · Role of substrate roughness in soil desiccation cracking."
+    image: /images/activities/iutam-2024-group.jpg
+    image_alt: "Group photograph at IUTAM 2024."
+  - type: Conference Presentation
+    title: First International Yuelu Symposium on Geotechnical and Underground Engineering
+    date: June 2024
+    start: "2024-06"
+    location: Changsha, China
+    description: "Poster · Fabric, stress, and modulus anisotropies of sands during high-stress oedometer tests."
+    image: /images/Poster deep soil.jpg
+    media_label: Poster
+    image_alt: "Poster on fabric, stress and stiffness anisotropies of sand."
+  - type: Conference Presentation
+    title: InterPore 2024
+    date: May 2024
+    start: "2024-05"
+    location: Qingdao, China
+    description: "Oral presentation · Role of substrate roughness in soil desiccation cracking."
+    image: /images/activities/interpore-2024-group.jpg
+    image_alt: "Group photograph at InterPore 2024."

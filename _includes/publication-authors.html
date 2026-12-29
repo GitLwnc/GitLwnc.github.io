@@ -6,8 +6,16 @@
   {%- if pair_position == 0 -%}
     {%- assign initial_index = forloop.index0 | plus: 1 -%}
     {%- capture author_name -%}{{ author_part }}, {{ author_parts[initial_index] }}{%- endcapture -%}
+    {%- assign full_name = include.paper.full_author_names[author_number] | default: site.data.publication-author-display.names[author_name] -%}
+    {%- if author_name == site.data.publication-author-display.self_apa -%}
+      {%- assign full_name = site.data.publication-author-display.self_full -%}
+    {%- endif -%}
+    {%- assign display_name = author_name -%}
+    {%- if include.full and include.paper.full_author_names -%}{% assign display_name = full_name %}{% endif -%}
     {%- assign author_number = author_number | plus: 1 -%}
-    {%- unless author_number == 1 -%}{% if author_number == author_count %}, &amp; {% else %}, {% endif %}{%- endunless -%}
-    <span class="publication-author" data-author-name="{{ author_name | escape }}">{% if author_name == site.data.publication-author-display.self_apa %}<strong>{{ author_name | escape }}</strong>{% else %}{{ author_name | escape }}{% endif %}{% if include.paper.corresponding_authors contains author_name %}<sup class="corresponding-mark" aria-label="Corresponding author">*</sup>{% endif %}</span>
+    {%- unless author_number == 1 -%}{% if author_number == author_count and include.paper.et_al != true %}, &amp; {% else %}, {% endif %}{%- endunless -%}
+    <span class="publication-author" data-author-name="{{ author_name | escape }}"{% if full_name and display_name != full_name %} title="{{ full_name | escape }}"{% endif %}>{% if author_name == site.data.publication-author-display.self_apa %}<strong>{{ display_name | escape }}</strong>{% else %}{{ display_name | escape }}{% endif %}{% if include.paper.corresponding_authors contains author_name %}<sup class="corresponding-mark" aria-label="Corresponding author">*</sup>{% endif %}</span>
   {%- endif -%}
 {%- endfor -%}
+{%- if include.paper.et_al -%}, et al.{%- endif -%}
+{%- if include.paper.authors_provisional %} <span class="authorship-note">Author order and corresponding authorship are provisional.</span>{% endif -%}

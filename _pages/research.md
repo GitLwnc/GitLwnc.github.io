@@ -1,26 +1,37 @@
 ---
-layout: archive
-title: "Research"
+layout: academic
+title: Research
 permalink: /research/
 author_profile: false
+description: "How pore structure, interfaces and suction shape fracture in drying clay."
 ---
 
-This page is being rebuilt as part of the Website 2.0 redesign. The full research narrative and visual materials will be developed in Phase 2.
+# Research
 
-## Physics of Desiccation Cracking {#desiccation-cracking}
+<div class="prose" markdown="1">
 
-**What mechanisms underlie the emergence of fascinating crack patterns?**
+## Physics of desiccation cracking {#desiccation-cracking}
 
-My work investigates how heterogeneity, interfaces, and stress redistribution control crack initiation and the evolution of connected crack networks in drying porous materials.
+Pore heterogeneity and substrate roughness shape how drying clay cracks. In experiments with 3D-printed surfaces, we found that roughness affects whether clay slips along the substrate or cracks under tension.
 
-## Hydro-mechanics & Fracture Resistance of Unsaturated Soils {#hydro-mechanics}
+[Crack patterns and percolation]({{ '/publications/#nucleation-percolation' | relative_url }}) · [Substrate roughness]({{ '/publications/#substrate-roughness' | relative_url }})
 
-**How do suction and stress history govern deformation and fracture resistance?**
+## Hydro-mechanics and fracture resistance {#hydro-mechanics}
 
-This research connects suction-dependent fracture resistance with the hydro-mechanical response of unsaturated soils under changing stress and wetting paths.
+We combined expanding-ring tests with digital image correlation to measure fracture toughness from strains near the crack tip. Separate experiments showed how unloading generates suction and how subsequent soaking changes the volume of clay.
 
-## Ongoing Direction {#ongoing}
+[Fracture toughness]({{ '/publications/#fracture-toughness-measurement' | relative_url }}) · [Unloading and soaking]({{ '/publications/#suction-volume-evolution' | relative_url }})
 
-### Predictive Modeling of Drying-Induced Fracture
+## Modeling drying-induced fracture {#ongoing}
 
-I am currently extending the experimental work toward predictive modeling that couples transport, deformation, and fracture, including phase-field approaches and coupled hydro-mechanical simulation.
+I am extending this experimental work to phase-field models that couple water transport, deformation and fracture in drying soils.
+
+[Fracture toughness model]({{ '/publications/#fracture-toughness-model' | relative_url }}) · [Phase-field simulations]({{ '/publications/#fracture-toughness-evolution' | relative_url }})
+
+## Identifying constitutive parameters from images
+
+We use a [differentiable finite element model]({{ '/publication/manuscript-differentiable-fem/' | relative_url }}) to estimate constitutive parameters of unsaturated clayey soils from displacement fields measured by digital image correlation.
+
+[View all publications →]({{ '/publications/' | relative_url }})
+
+</div>

@@ -13,6 +13,7 @@ issue: "5"
 article_number: "L053501"
 doi: "10.1103/PhysRevE.111.L053501"
 display_order: 4
+home_order: 2
 permalink: /publication/2025-05-08-paper-title-number-2/
 redirect_from:
   - /publication/2025-05-08-paper-title-number-2

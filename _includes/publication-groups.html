@@ -1,0 +1,7 @@
+{%- assign ordered = site.publications | sort: 'display_order' -%}
+{%- assign published = ordered | where: 'status', 'published' -%}
+{%- assign years = published | group_by: 'year' | sort: 'name' | reverse -%}
+{%- assign submitted = ordered | where: 'status', 'submitted' -%}
+{%- assign review = ordered | where: 'status', 'under_review' -%}
+{%- assign preparation = ordered | where: 'status', 'in_preparation' -%}
+{%- assign manuscripts = submitted | concat: review | concat: preparation -%}

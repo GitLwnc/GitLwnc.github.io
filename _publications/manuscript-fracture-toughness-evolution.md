@@ -9,4 +9,4 @@ working_title: true
 permalink: /publication/manuscript-fracture-toughness-evolution/
 ---
 
-Working title for research extending the current phase-field simulations. This work is in preparation.
+We are using phase-field simulations to investigate how changes in fracture toughness during drying affect crack initiation and propagation in clayey soils.

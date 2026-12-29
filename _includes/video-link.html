@@ -1,0 +1,3 @@
+<a href="{{ include.item.video | relative_url }}" data-view="video" data-poster="{{ include.item.video_poster | default: include.item.poster | relative_url }}" data-caption="{{ include.work.title | escape }}" aria-label="Play video for {{ include.work.title | escape }}">
+  <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m10 8 6 4-6 4Z" stroke-width="1.2" fill="currentColor"/></svg>Play video
+</a>

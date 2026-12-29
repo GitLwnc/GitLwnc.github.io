@@ -9,6 +9,6 @@
 {% else %}
 {% if paper.authors %}{% include publication-authors.html paper=paper %} {% endif %}
 <a class="publication-title" href="{{ paper.url | relative_url }}">{{ paper.title | escape }}</a>.
-<span class="publication-status">{% if paper.status == 'under_review' %}Under Review{% else %}In Preparation{% endif %}</span>{% if paper.working_title %} · Working title{% endif %}{% if paper.target_journal %} at <em>{{ paper.target_journal | escape }}</em>{% endif %}.
+<span class="publication-status">{% include manuscript-status.html work=paper journal=true %}</span>.
 {% endif %}
 </span>

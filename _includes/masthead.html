@@ -5,7 +5,7 @@
     <a class="site-identity" href="{{ base_path }}/" aria-label="Yuhan Yang home">
       <span class="site-identity__dot" aria-hidden="true"></span>
       <span class="site-identity__name">{{ site.name | default: site.title }}</span>
-      <span class="site-identity__role">Ph.D. Candidate · Hunan University</span>
+      <span class="site-identity__role">Ph.D. in Civil Engineering</span>
     </a>
 
     <input class="site-nav-v2__toggle" type="checkbox" id="site-nav-toggle" aria-label="Toggle primary navigation" aria-controls="primary-navigation">
@@ -14,9 +14,9 @@
     </label>
 
     <nav class="site-nav-v2" id="primary-navigation" aria-label="Primary navigation">
-      <a href="{{ base_path }}/publications/">Publications</a>
-      <a href="{{ base_path }}/cv/">CV</a>
-      <a href="{{ base_path }}/#contact">Contact</a>
+      {% for link in site.data.navigation.main %}
+        <a href="{{ link.url | relative_url }}">{{ link.title }}</a>
+      {% endfor %}
     </nav>
   </div>
 </header>

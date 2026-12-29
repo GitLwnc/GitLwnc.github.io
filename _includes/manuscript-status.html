@@ -1,0 +1,5 @@
+{%- case include.work.status -%}
+  {%- when 'submitted' -%}Submitted{% if include.journal and include.work.target_journal %} to {{ include.work.target_journal | escape }}{% endif %}
+  {%- when 'under_review' -%}Under review{% if include.journal and include.work.target_journal %} at {{ include.work.target_journal | escape }}{% endif %}
+  {%- when 'in_preparation' -%}In preparation{% if include.work.working_title %} · Working title{% endif %}
+{%- endcase -%}

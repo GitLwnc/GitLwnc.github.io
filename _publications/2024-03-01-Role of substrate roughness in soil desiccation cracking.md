@@ -13,6 +13,7 @@ issue: "12"
 pages: "2686–2703"
 doi: "10.1139/cgj-2023-0638"
 display_order: 5
+home_order: 3
 permalink: /publication/2024-03-01-paper-title-number-1/
 redirect_from:
   - /publication/2024-03-01-paper-title-number-1

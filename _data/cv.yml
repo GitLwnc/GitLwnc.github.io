@@ -1,0 +1,53 @@
+advisors:
+  hunan: https://chaozhanghnu.github.io/PI/
+  kaist: https://fil.kaist.ac.kr/
+
+lead:
+  - dates: Mar 2026 – Present
+    topic: Thaw-induced landslides in permafrost regions
+  - dates: Dec 2025 – Present
+    topic: Modeling changes in the fracture toughness of clayey soils
+  - dates: Apr 2025 – Mar 2026
+    topic: Suction and volume changes in clay after high-stress unloading and soaking
+    paper: suction-volume-evolution
+  - dates: Nov 2022 – Oct 2025
+    topic: Developing an expanding-ring test for fracture toughness in clayey soils
+    paper: fracture-toughness-measurement
+  - dates: Jul 2023 – Jul 2024
+    topic: Stress and stiffness anisotropy of sands under high stresses
+    paper: stress-stiffness-anisotropies
+  - dates: May 2023 – Jun 2024
+    topic: Pore structure and crack patterns in drying clay
+    paper: nucleation-percolation
+  - dates: Jul 2021 – Oct 2022
+    topic: How substrate roughness affects desiccation cracking
+    paper: substrate-roughness
+    media:
+      - { label: Figure, kind: image, url: /images/SubstrateEffect2.jpg }
+  - dates: Jan 2021 – Jun 2021
+    topic: Discrete element simulation of the effect of cementation on soil arching
+    media:
+      - { label: Figure, kind: image, url: /images/SoilArching.jpg }
+      - { label: Video, kind: video, url: /images/SoilArching.mp4 }
+  - dates: Sep 2020 – Dec 2020
+    topic: Identifying risks and soil types from acceleration signals in autonomous excavators
+    media:
+      - { label: Risk identification, kind: image, url: /images/AutoExcavator1.jpg }
+      - { label: Soil classification, kind: image, url: /images/AutoExcavator2.jpg }
+collaborative:
+  - dates: Aug 2024 – Present
+    topic: Freezing-induced stress and flow in porous media
+  - dates: Jul 2024 – Present
+    topic: Development of a swimming robot for granular media
+  - dates: Jun 2023 – Present
+    topic: Loading collapse in highly expansive clays
+  - dates: Nov 2022 – Jun 2025
+    topic: Nanopore evolution in drying clay studied by small-angle neutron and X-ray scattering
+honors:
+  - { date: May 2025, title: "Overseas Study Program, China Scholarship Council" }
+  - { date: May 2021, title: "Outstanding Graduate, Hunan University" }
+  - { date: Nov 2020, title: "First Class Scholarship, Hunan University" }
+  - { date: Nov 2020, title: "Merit Student, Hunan University" }
+  - { date: Jun 2019, title: "Champion, Hunan University Soccer League" }
+  - { date: Nov 2018, title: "Champion, Changsha Soccer League" }
+  - { date: Nov 2018, title: "Excellent Organizer, Hunan University Athletics Meet" }

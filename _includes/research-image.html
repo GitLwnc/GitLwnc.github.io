@@ -1,0 +1,31 @@
+{% if include.work.status != 'published' and include.item.preview %}
+  <div class="figure locked-figure" role="img" aria-label="Locked manuscript preview. {{ include.item.alt | escape }}">
+    <img src="{{ include.item.preview | relative_url }}" alt="{{ include.item.alt | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync" draggable="false">
+    <span class="figure-lock" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="4.5" y="10" width="15" height="11" rx="2.3"/>
+        <path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2.4"/>
+      </svg>
+    </span>
+  </div>
+{% elsif include.work.status == 'published' and include.item.poster %}
+  {% assign image_url = include.item.poster | relative_url %}
+  <a class="figure{% if include.item.thumbnail == 'square' %} figure-square{% endif %}" href="{{ image_url }}" data-view="image" data-caption="{{ include.item.figure_title | default: include.work.title | escape }}"{% if include.item.figure_note %} data-note="{{ include.item.figure_note | escape }}"{% endif %} aria-label="Enlarge figure for {{ include.work.title | escape }}">
+    {% if include.item.volume_panels %}
+      <span class="volume-panels">
+        {% for panel in include.item.volume_panels %}
+          <span><img src="{{ image_url }}" alt="{{ panel | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync"></span>
+        {% endfor %}
+      </span>
+    {% elsif include.item.tree_alt %}
+      <span class="fractal-panels">
+        <span><img src="{{ image_url }}" alt="{{ include.item.alt | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync"></span>
+        <span><img src="{{ image_url }}" alt="{{ include.item.tree_alt | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync"></span>
+      </span>
+    {% else %}
+      <img src="{{ image_url }}" alt="{{ include.item.alt | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync">
+    {% endif %}
+  </a>
+{% elsif include.reserve %}
+  <div class="figure empty-figure" aria-hidden="true"></div>
+{% endif %}
