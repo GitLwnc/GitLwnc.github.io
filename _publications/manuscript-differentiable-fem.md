@@ -1,6 +1,6 @@
 ---
 record_id: differentiable-fem
-title: "Learning Constitutive Parameters of Unsaturated Clayey Soils from Image Data via a Differentiable Finite Element Model"
+title: "Learning constitutive parameters of unsaturated clayey soils from image data via a differentiable finite element model"
 collection: publications
 category: manuscripts
 status: in_preparation

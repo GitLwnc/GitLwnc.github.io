@@ -3,10 +3,9 @@
 
   const root = document.documentElement;
   const theme = document.querySelector('.theme');
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
   let preference = root.dataset.theme;
   function renderTheme() {
-    const mode = preference || (system.matches ? 'dark' : 'light');
+    const mode = preference === 'light' ? 'light' : 'dark';
     root.dataset.theme = mode;
     theme.setAttribute('aria-label', mode === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
   }
@@ -17,7 +16,6 @@
     renderTheme();
     try { localStorage.setItem('yy-appearance', preference); } catch (error) { /* private browsing */ }
   });
-  system.addEventListener?.('change', renderTheme);
   window.addEventListener('pageshow', () => {
     try { preference = localStorage.getItem('yy-appearance'); } catch (error) { /* use this tab's setting */ }
     renderTheme();
@@ -62,7 +60,13 @@
           media.muted = true;
           media.setAttribute('aria-label', caption);
           if (link.dataset.poster) media.poster = link.dataset.poster;
-        } else if (!panels) {
+        } else if (panels) {
+          // Each panel crops a different part of the same full-resolution figure.
+          media.querySelectorAll('img').forEach(image => {
+            image.loading = 'eager';
+            image.src = link.href;
+          });
+        } else {
           media.alt = link.dataset.alt || link.querySelector('img')?.alt || caption;
           if (link.classList.contains('figure-square')) media.classList.add('figure-square');
         }

@@ -13,7 +13,10 @@
     {%- assign display_name = author_name -%}
     {%- if include.full and include.paper.full_author_names -%}{% assign display_name = full_name %}{% endif -%}
     {%- assign author_number = author_number | plus: 1 -%}
-    {%- unless author_number == 1 -%}{% if author_number == author_count and include.paper.et_al != true %}, &amp; {% else %}, {% endif %}{%- endunless -%}
+    {%- unless author_number == 1 -%}
+      {%- if author_number == author_count and include.paper.et_al != true -%}
+        {% unless include.full and include.paper.full_author_names and author_count == 2 %},{% endunless %} &amp; {% else %}, {% endif %}
+    {%- endunless -%}
     <span class="publication-author" data-author-name="{{ author_name | escape }}"{% if full_name and display_name != full_name %} title="{{ full_name | escape }}"{% endif %}>{% if author_name == site.data.publication-author-display.self_apa %}<strong>{{ display_name | escape }}</strong>{% else %}{{ display_name | escape }}{% endif %}{% if include.paper.corresponding_authors contains author_name %}<sup class="corresponding-mark" aria-label="Corresponding author">*</sup>{% endif %}</span>
   {%- endif -%}
 {%- endfor -%}

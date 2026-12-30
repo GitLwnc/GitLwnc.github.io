@@ -7,6 +7,7 @@
   alt: "Fractal dimension of the spanning crack versus heterogeneity for four clays, showing nucleation, avalanche and percolation regimes."
   tree_alt: "The spanning crack at failure in bentonite with 30% sand, colored by branch order. The inset shows the first principal strain field."
   poster: /images/research/fractal-tree.jpg
+  thumbnail_url: /images/research/thumbnails/fractal-tree.webp
   width: 1021
   height: 2111
   video: /images/research/nucleation-percolation-v4.mp4
@@ -14,13 +15,14 @@
 - publication_id: fracture-toughness-measurement
   selected_for_cv: true
   summary: "Our new expanding-ring test enabled the first measurements of clay fracture toughness at suctions ranging from below the air-entry value to several hundred MPa."
-  figure_title: "Crack-tip strain fields in bentonite"
-  figure_note: "Figure 9. From left to right, the water contents are 0.10, 0.25 and 0.45 g/g. Each column shows four successive stages of loading."
-  alt: "Crack-tip strain fields at four stages of loading in bentonite with water contents of 0.10, 0.25 and 0.45 g/g."
-  poster: /images/research/crack-tip-strains.jpg
+  figure_title: "Path independence of the J-integral"
+  figure_note: "Figure 5. The J-integral was evaluated along four contours around the notch tip in HN clay (left) and bentonite (right). Shading indicates 95% confidence intervals."
+  alt: "Four integration paths around each notch tip and the resulting J-integral curves for HN clay and bentonite."
+  poster: /images/research/j-integral-paths.jpg
+  thumbnail_url: /images/research/thumbnails/j-integral-paths.webp
   thumbnail: square
   width: 1100
-  height: 996
+  height: 969
   video: /images/research/fracture-toughness-v4.mp4
   video_poster: /images/research/fracture-poster-v4.jpg
 - publication_id: suction-volume-evolution
@@ -28,6 +30,7 @@
   figure_note: "Figure 12. Black circles show measurements and red curves show model predictions for kaolinite and expansive clay along three stress paths."
   summary: "Our effective stress model incorporates unloading-induced suction to capture the collapse of kaolinite and swelling of expansive clay upon soaking."
   poster: /images/research/volume-model.png
+  thumbnail_url: /images/research/thumbnails/volume-model.webp
   width: 1668
   height: 2336
   volume_panels:
@@ -43,6 +46,7 @@
   summary: "We established a comprehensive dataset documenting the evolution of stress and stiffness anisotropies in three sands during high-stress loading and unloading."
   alt: "Shear wave velocity ratios, at-rest earth pressure coefficients and residual errors for silica, calcite and coral sands at two relative densities."
   poster: /images/research/shear-wave-velocity.jpg
+  thumbnail_url: /images/research/thumbnails/shear-wave-velocity.webp
   thumbnail: square
   width: 1538
   height: 1444
@@ -52,6 +56,7 @@
   summary: "We revealed how substrate friction governs the competition between interfacial slip and tensile cracking during soil desiccation."
   alt: "Sixteen binary images of final crack patterns in four soils dried on substrates with four different pillar depths."
   poster: /images/research/substrate-crack-patterns.png
+  thumbnail_url: /images/research/thumbnails/substrate-crack-patterns.webp
   thumbnail: square
   width: 1480
   height: 1260

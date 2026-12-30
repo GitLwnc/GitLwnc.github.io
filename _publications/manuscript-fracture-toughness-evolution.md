@@ -6,6 +6,10 @@ category: manuscripts
 status: in_preparation
 display_order: 2
 working_title: true
+authors: "Yang, Y., & Zhang, C."
+full_author_names: ["Yuhan Yang", "Chao Zhang"]
+corresponding_authors: ["Zhang, C."]
+correspondence_source: "Current author order and correspondence supplied by Yuhan Yang."
 permalink: /publication/manuscript-fracture-toughness-evolution/
 ---
 

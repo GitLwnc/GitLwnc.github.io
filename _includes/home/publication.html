@@ -9,8 +9,7 @@
       {% else %}{% include manuscript-status.html work=work journal=true %}{% endif %}
     </p>
   </div>
-  {% include research-image.html work=work item=item reserve=true %}
-  {% if item.summary %}<p class="finding">{{ item.summary | escape }}</p>{% endif %}
+  {% include research-image.html work=work item=item reserve=true thumbnail_url=item.thumbnail_url %}
   {% if work.status == 'published' %}
     <div class="actions">
       <a href="{{ work.paperurl }}" aria-label="Paper at DOI {{ work.doi }}">Paper ↗</a>

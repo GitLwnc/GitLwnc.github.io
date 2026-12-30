@@ -12,6 +12,7 @@ end
 
 links = 0
 docs.each do |path, doc|
+  abort "#{path}: default theme must be dark" unless doc.at_css("html[data-theme=dark]")
   abort "#{path}: expected one main heading" unless doc.css("main h1").size == 1
   abort "#{path}: duplicate id" unless doc.css("[id]").map { |el| el["id"] }.tally.values.max == 1
   abort "#{path}: stale identity" if doc.to_html.match?(/ph\.?\s*d\.?\s*candidate|expected december 2026/i)
@@ -41,6 +42,19 @@ abort "Missing postdoc statement" unless home.at_css(".bio").text.include?("seek
 advisors = home.css(".bio a[href^='https:']").map { |a| [a.text.tr("\u00a0", " "), a["href"]] }
 abort "Advisors differ between pages" unless advisors.size == 2 && advisors == cv.css("#education a[href^='https:']").map { |a| [a.text, a["href"]] }
 abort "Missing CV section labels" unless cv.at_css("#skills h2").text == "Research Skills" && cv.at_css("#patents h2").text == "Patents"
+kaist = cv.at_css("#joint-doctoral-training")
+abort "Misplaced KAIST photo" unless kaist&.at_css("p a[data-view=image]")&.parent&.text&.include?("Daejeon, South Korea")
+abort "Missing joint doctoral training" unless home.at_css(".bio a[href='/cv/#joint-doctoral-training']")&.parent&.text&.include?("joint doctoral training") && kaist.text.include?("Joint Ph.D. Student") && kaist.text.include?("China Scholarship Council")
+agu = cv.at_css("#service a[href^='https://connect.agu.org/']")
+abort "Missing AGU professional service" unless cv.at_css("nav a[href='#service']") && agu&.text == "AGU Unsaturated Zone Technical Committee" && agu.parent.text.include?("Website Management") && agu.parent.parent.at_css("dt").text == "Jul 2025 – Present"
+lead, collaborations = cv.css("#experience dl")
+abort "Missing project patents" unless lead.css("a[href^='https://patents.google.com/']").size == 2
+abort "Missing excavator figure" unless lead.at_css("a[href$='excavator-figure.pdf']:not([data-view])")&.text == "Figure"
+abort "Missing permafrost collaboration" unless collaborations.at_css("a.collaborator")&.parent&.text&.include?("permafrost") && !lead.text.include?("permafrost")
+abort "Missing collaborator affiliations" unless lead.text.include?("with Prof. Hyoungsoo Kim (KAIST)") && collaborations.text.include?("with Prof. Nima Shokri (TUHH)")
+grc = cv.at_css("#talks a[href$='grc-2026-poster.pdf']")&.parent
+abort "Missing GRC poster or photo" unless grc&.at_css("a[data-view=image][href$='grc-2026-poster.jpg']")
+abort "Missing AGU award" unless cv.at_css("#honors a[href*='agu-student-awards']")&.parent&.text&.include?("Second Prize")
 abort "Missing contact anchor" unless home.at_css("#contact a[href^='mailto:']")
 abort "Broken research anchors" unless %w[desiccation-cracking hydro-mechanics ongoing].all? { |id| docs["/research/"].at_css("##{id}") }
 abort "Missing CV redirect" unless File.read(File.join(root, "resume.html")).include?("/cv/")
@@ -50,16 +64,17 @@ abort "Home and publication list differ" unless features.sort == entries.map { |
 home_order = %w[fracture-toughness-measurement nucleation-percolation substrate-roughness suction-volume-evolution stress-stiffness-anisotropies]
 draft_ids = papers.css("[data-group=manuscripts] article").map { |article| article["id"] }
 abort "Wrong homepage order" unless home.css(".feature").map { |row| row["id"] } == home_order + draft_ids
+abort "Unexpected homepage summaries" if home.at_css(".feature .finding")
 years = papers.css("[data-group=published] time").map { |time| time.text.to_i }
 abort "Publications must stay chronological" unless years == years.sort.reverse
 abort "Missing model or fractal tree" unless home.css("#nucleation-percolation .fractal-panels img").size == 2
-abort "Missing strain maps" unless home.at_css("#fracture-toughness-measurement .figure img[src$='crack-tip-strains.jpg']")
-abort "Missing strain plots" unless home.css("#suction-volume-evolution .volume-panels img[src$='volume-model.png']").size == 6
-abort "Missing crack patterns" unless home.at_css("#substrate-roughness .figure img[src$='substrate-crack-patterns.png']")
+abort "Missing J-integral paths" unless home.at_css("#fracture-toughness-measurement .figure[href$='j-integral-paths.jpg']")
+abort "Missing strain plots" unless home.css("#suction-volume-evolution .figure[href$='volume-model.png'] .volume-panels img").size == 6
+abort "Missing crack patterns" unless home.at_css("#substrate-roughness .figure[href$='substrate-crack-patterns.png']")
 %w[toughness-model.jpg differentiable-fem-gradients.png].each do |file|
   abort "Manuscript original in build: #{file}" if File.exist?(File.join(root, "images/research", file))
 end
-abort "Missing shear wave velocity panels" unless home.at_css("#stress-stiffness-anisotropies .figure img[src$='shear-wave-velocity.jpg']")
+abort "Missing shear wave velocity panels" unless home.at_css("#stress-stiffness-anisotropies .figure[href$='shear-wave-velocity.jpg']")
 selection = cv.css(".reference .publication-title").map { |a| a["href"] }
 published = papers.css("[data-group=published] h3 a").map { |a| a["href"] }
 abort "Invalid CV selection" unless selection.size == 2 && (selection - published).empty?
@@ -74,35 +89,42 @@ entries.each do |row|
   abort "Publication author mismatch" unless card.at_css(".authors")&.text == row.at_css(".authors")&.text
   image = card.at_css(".figure img")
   if image
-    abort "Figure mismatch" unless detail.at_css(".figure img")["src"] == image["src"] && image["width"].to_i > 0 && image["height"].to_i > 0
+    abort "Figure dimensions missing" unless image["width"].to_i > 0 && image["height"].to_i > 0
     if home_order.first(2).include?(row["id"])
       video = card.at_css("a[data-view=video]")
       detail_video = detail.at_css("a[data-view=video]")
       abort "Missing Play video" unless video && detail_video && video.text.strip == "Play video"
       abort "Video mismatch" unless video["href"] == detail_video["href"] && video["href"].end_with?(".mp4")
       poster = video["data-poster"]
-      abort "Missing video poster" unless poster && poster != image["src"] && poster == detail_video["data-poster"] && File.size?(File.join(root, poster))
+      abort "Missing video poster" unless poster && poster != detail.at_css(".figure img")["src"] && poster == detail_video["data-poster"] && File.size?(File.join(root, poster))
     end
   else
-    abort "Missing figure slot" unless card.at_css(".empty-figure[aria-hidden=true]") && !detail.at_css(".figure")
+    abort "Missing locked homepage placeholder" unless !row["data-doi"] && card.at_css(".locked-placeholder[role=img] .figure-lock svg") && !detail.at_css(".figure")
   end
   abort "Publication title mismatch" unless link.text == detail.at_css("main h1").text
   abort "Missing return link" unless detail.at_css(".back")["href"] == "/publications/##{row['id']}"
   if row["data-doi"]
+    full = detail.at_css(".figure img")["src"]
+    thumb = "/images/research/thumbnails/#{File.basename(full, '.*')}.webp"
+    abort "Homepage must use only the matching thumbnail" unless card.css(".figure img").map { |img| img["src"] }.uniq == [thumb]
+    abort "Thumbnail must be smaller than the original" unless File.size(File.join(root, thumb)) < File.size(File.join(root, full))
+    abort "Homepage loads the original before click" if home.at_css("img[src='#{full}'], source[srcset*='#{full}'], img[srcset*='#{full}'], link[rel=preload][href='#{full}']")
     [card, detail].each do |section|
-      abort "Published figure cannot be opened" unless image && section.at_css("a.figure[data-view=image]")&.[]("href") == image["src"]
+      abort "Published figure cannot be opened" unless image && section.at_css("a.figure[data-view=image]")&.[]("href") == full
     end
     citation = row.at_css("[data-copy]")["data-copy"]
     abort "Incorrect citation" if citation.include?("*") || !citation.end_with?("https://doi.org/#{row['data-doi']}")
     abort "Citation mismatch" unless citation == detail.at_css("[data-copy]")["data-copy"]
   else
     status = detail.at_css(".status").text
+    abort "Missing manuscript link in research experience" unless lead.at_css("a[href='#{link['href']}']")
     abort "Unclear manuscript status" unless status == row.at_css(".status").text && status == card.at_css(".journal").text.strip
     [row, card, detail.at_css("main")].each do |section|
       abort "Manuscript with citation" if section.at_css("[data-copy], time, a[href^='https://doi.org/']")
       abort "Interactive manuscript figure" if section.at_css("[data-view], a.figure, a img, .figure a")
     end
     if image
+      abort "Manuscript preview mismatch" unless detail.at_css(".figure img")["src"] == image["src"]
       abort "Unexpected manuscript image" unless image["src"].start_with?("/images/research/previews/") && image["width"].to_i <= 120
       [card, detail].each do |section|
         abort "Unlocked manuscript figure" unless section.at_css(".locked-figure .figure-lock svg") && section.at_css(".locked-figure img[draggable=false]")
@@ -110,7 +132,10 @@ entries.each do |row|
     end
     if row["id"] == "fracture-toughness-model"
       abort "Incorrect submission" unless link.text == "A fracture toughness model for variably saturated clayey soils" && status == "Submitted to Journal of Engineering Mechanics"
+    elsif row["id"] == "fracture-toughness-evolution"
+      abort "Incorrect phase-field authors" unless row.at_css(".authors").text == "Yang, Y., & Zhang, C.*" && detail.at_css(".authors").text == "Yuhan Yang & Chao Zhang*"
     elsif row["id"] == "differentiable-fem"
+      abort "Use sentence case for the differentiable FEM manuscript" unless link.text == link.text.capitalize
       abort "Wrong authors" unless row.at_css(".authors").text.start_with?("Zhang, C., Zuo, X., Yang, Y.*, et al.") && row.at_css(".publication-author[title='Xiangyi Zuo']")
       abort "Missing forward and backward passes" unless image && image["src"].end_with?("previews/differentiable-fem.jpg") && detail.at_css(".section-title").text.include?("backpropagation")
       abort "Full names missing" unless detail.at_css(".authors").text.start_with?("Chao Zhang, Xiangyi Zuo, Yuhan Yang*, et al.")

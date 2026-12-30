@@ -9,7 +9,7 @@ cards:
     venue: "KAIST Main Campus, 291 Daehak-ro, Yuseong-gu, Daejeon, South Korea"
     location_url: https://kaist.edu/en/html/kaist/01200201.html
     image: /images/activities/kaist-joint-training.jpg
-    image_alt: "Photograph supplied for the KAIST doctoral training period, showing the KAIST entrance and a visiting researcher."
+    image_alt: "Yuhan Yang at the KAIST entrance during his joint doctoral training."
   - type: Conference Presentation
     id: ksme-2025
     title: 80th Anniversary Conference of KSME
@@ -36,12 +36,13 @@ cards:
     title: Gordon Research Conference on Flow and Transport in Permeable Media
     date: July 2026
     start: "2026-07"
-    description: "Poster · Patterns, mechanisms, and modeling of clay desiccation cracking."
+    description: "Poster · Clay desiccation cracking: patterns, mechanisms, and modeling."
     location: Les Diablerets, Switzerland
     venue: "Les Diablerets Conference Center, Eurotel Victoria, Les Diablerets, Vaud, Switzerland"
     location_url: https://www.grc.org/flow-and-transport-in-permeable-media-conference/2026/
-    image: /images/activities/grc-2026-group.jpg
-    image_alt: "Group photograph supplied for the 2026 Flow and Transport in Permeable Media Gordon Research Conference in Les Diablerets."
+    poster: /files/grc-2026-poster.pdf
+    image: /images/activities/grc-2026-poster.jpg
+    image_alt: "Yuhan Yang beside his poster on clay desiccation cracking at the 2026 Gordon Research Conference in Les Diablerets."
   - type: Conference Presentation
     title: AGU Fall Meeting 2024
     date: December 2024

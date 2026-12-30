@@ -3,16 +3,29 @@ advisors:
   kaist: https://fil.kaist.ac.kr/
 
 lead:
-  - dates: Mar 2026 – Present
-    topic: Thaw-induced landslides in permafrost regions
+  - dates: Oct 2026 – Present
+    topic: Phase-field modeling of the effects of evolving fracture toughness on desiccation cracking in clayey soils
+    paper: fracture-toughness-evolution
+    paper_label: Paper in preparation
   - dates: Dec 2025 – Present
-    topic: Modeling changes in the fracture toughness of clayey soils
+    topic: Modeling fracture toughness of variably saturated clay soils
+    paper: fracture-toughness-model
+    paper_label: Paper in preparation
+  - dates: Oct 2025 – Present
+    topic: Developing tests for unsaturated soils that use differentiable modeling to infer constitutive parameters and track changes in elastic modulus and suction stress
+    paper: differentiable-fem
+    paper_label: Paper in preparation
+  - dates: Sep 2025 – Mar 2026
+    topic: Crack suppression in drying colloidal suspensions on slippery substrates
+    advisor: Prof. Hyoungsoo Kim
+    institution: KAIST
   - dates: Apr 2025 – Mar 2026
     topic: Suction and volume changes in clay after high-stress unloading and soaking
     paper: suction-volume-evolution
   - dates: Nov 2022 – Oct 2025
     topic: Developing an expanding-ring test for fracture toughness in clayey soils
     paper: fracture-toughness-measurement
+    patent: CN118090432B
   - dates: Jul 2023 – Jul 2024
     topic: Stress and stiffness anisotropy of sands under high stresses
     paper: stress-stiffness-anisotropies
@@ -31,10 +44,15 @@ lead:
       - { label: Video, kind: video, url: /images/SoilArching.mp4 }
   - dates: Sep 2020 – Dec 2020
     topic: Identifying risks and soil types from acceleration signals in autonomous excavators
+    patent: CN113065388B
     media:
-      - { label: Risk identification, kind: image, url: /images/AutoExcavator1.jpg }
-      - { label: Soil classification, kind: image, url: /images/AutoExcavator2.jpg }
+      - { label: Figure, url: /files/excavator-figure.pdf }
 collaborative:
+  - dates: Mar 2026 – Present
+    topic: Thaw-induced landslides in permafrost regions
+    collaborator: Prof. Nima Shokri
+    institution: TUHH
+    profile: https://www.tuhh.de/ghi/people/prof-dr-nima-shokri
   - dates: Aug 2024 – Present
     topic: Freezing-induced stress and flow in porous media
   - dates: Jul 2024 – Present
@@ -43,8 +61,16 @@ collaborative:
     topic: Loading collapse in highly expansive clays
   - dates: Nov 2022 – Jun 2025
     topic: Nanopore evolution in drying clay studied by small-angle neutron and X-ray scattering
+service:
+  - dates: Jul 2025 – Present
+    role: Website Management
+    organization: AGU Unsaturated Zone Technical Committee
+    url: https://connect.agu.org/hydrology/about/tc-committees/unsat/home
 honors:
-  - { date: May 2025, title: "Overseas Study Program, China Scholarship Council" }
+  - { date: May 2025, title: "China Scholarship Council (CSC) Scholarship for Joint Doctoral Training at KAIST" }
+  - date: Dec 2024
+    title: "Second Prize, AGU Unsaturated Zone Technical Committee Student Awards (AGU24 poster)"
+    announcement: https://chaozhanghnu.github.io/news/2025/01/agu-student-awards/
   - { date: May 2021, title: "Outstanding Graduate, Hunan University" }
   - { date: Nov 2020, title: "First Class Scholarship, Hunan University" }
   - { date: Nov 2020, title: "Merit Student, Hunan University" }
