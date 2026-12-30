@@ -59,7 +59,10 @@ redirect_from:
       <div>
         <dt>{{ project.dates }}</dt>
         <dd>{{ project.topic }}{% if project.advisor %}{% assign institution = project.institution | downcase %}, with <a class="collaborator" href="{{ site.data.cv.advisors[institution] }}">{{ project.advisor }}</a> ({{ project.institution }}){% endif %}
-          {% if project.paper %}{% assign work = site.publications | where: 'record_id', project.paper | first %}<a href="{{ work.url | relative_url }}">{{ project.paper_label | default: 'Paper' }}</a>{% endif %}
+          {% if project.paper %}
+            {% assign work = site.publications | where: 'record_id', project.paper | first %}
+            <a href="{{ work.url | relative_url }}">Paper{% unless work.status == 'published' %} {{ work.status | replace: '_', ' ' }}{% endunless %}</a>
+          {% endif %}
           {% for asset in project.media %}
             <a href="{{ asset.url | relative_url | replace: ' ', '%20' }}"{% if asset.kind %} data-view="{{ asset.kind }}" data-caption="{{ project.topic | escape }}"{% endif %}>{{ asset.label }}</a>
           {% endfor %}

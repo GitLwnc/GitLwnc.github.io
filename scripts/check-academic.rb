@@ -117,7 +117,9 @@ entries.each do |row|
     abort "Citation mismatch" unless citation == detail.at_css("[data-copy]")["data-copy"]
   else
     status = detail.at_css(".status").text
-    abort "Missing manuscript link in research experience" unless lead.at_css("a[href='#{link['href']}']")
+    cv_link = lead.at_css("a[href='#{link['href']}']")
+    cv_status = status.split(/ to | · /).first.downcase
+    abort "CV manuscript status mismatch for #{row['id']}" unless cv_link&.text == "Paper #{cv_status}"
     abort "Unclear manuscript status" unless status == row.at_css(".status").text && status == card.at_css(".journal").text.strip
     [row, card, detail.at_css("main")].each do |section|
       abort "Manuscript with citation" if section.at_css("[data-copy], time, a[href^='https://doi.org/']")

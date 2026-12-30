@@ -6,15 +6,12 @@ lead:
   - dates: Oct 2026 – Present
     topic: Phase-field modeling of the effects of evolving fracture toughness on desiccation cracking in clayey soils
     paper: fracture-toughness-evolution
-    paper_label: Paper in preparation
   - dates: Dec 2025 – Present
     topic: Modeling fracture toughness of variably saturated clay soils
     paper: fracture-toughness-model
-    paper_label: Paper in preparation
   - dates: Oct 2025 – Present
     topic: Developing tests for unsaturated soils that use differentiable modeling to infer constitutive parameters and track changes in elastic modulus and suction stress
     paper: differentiable-fem
-    paper_label: Paper in preparation
   - dates: Sep 2025 – Mar 2026
     topic: Crack suppression in drying colloidal suspensions on slippery substrates
     advisor: Prof. Hyoungsoo Kim
