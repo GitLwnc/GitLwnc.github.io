@@ -10,7 +10,7 @@ lead:
     topic: Modeling fracture toughness of variably saturated clay soils
     paper: fracture-toughness-model
   - dates: Oct 2025 – Present
-    topic: Developing tests for unsaturated soils that use differentiable modeling to infer constitutive parameters and track changes in elastic modulus and suction stress
+    topic: Intelligent testing of unsaturated soils via differentiable modeling
     paper: differentiable-fem
   - dates: Sep 2025 – Mar 2026
     topic: Crack suppression in drying colloidal suspensions on slippery substrates
