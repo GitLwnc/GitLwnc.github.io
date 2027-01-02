@@ -37,7 +37,7 @@ end
 
 home, papers, cv = docs.values_at("/", "/publications/", "/cv/")
 abort "Missing graduation statement" unless home.at_css(".bio").text.include?("I earned my Ph.D. in Civil Engineering at Hunan University in December 2026")
-abort "Missing research interests" unless home.at_css(".bio").text.include?("the implications of desiccation cracking for engineering and geoscience.")
+abort "Missing research interests" unless home.at_css(".bio p").text.include?("the integration of scientific machine learning with high-throughput experimentation to address challenges in engineering and geoscience.")
 abort "Missing postdoc statement" unless home.at_css(".bio").text.include?("seeking a postdoctoral position")
 advisors = home.css(".bio a[href^='https:']").map { |a| [a.text.tr("\u00a0", " "), a["href"]] }
 abort "Advisors differ between pages" unless advisors.size == 2 && advisors == cv.css("#education a[href^='https:']").map { |a| [a.text, a["href"]] }
