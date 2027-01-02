@@ -123,7 +123,16 @@ entries.each do |row|
     abort "Unclear manuscript status" unless status == row.at_css(".status").text && status == card.at_css(".journal").text.strip
     [row, card, detail.at_css("main")].each do |section|
       abort "Manuscript with citation" if section.at_css("[data-copy], time, a[href^='https://doi.org/']")
-      abort "Interactive manuscript figure" if section.at_css("[data-view], a.figure, a img, .figure a")
+      abort "Interactive manuscript figure" if section.at_css("[data-view]:not([data-view=video]), a.figure, a img, .figure a, .figure [data-view]")
+      videos = section.css("[data-view=video]")
+      if section == card && row["id"] == "fracture-toughness-evolution"
+        video = videos.first
+        abort "Missing phase-field video" unless videos.size == 1 && video.text.strip == "Play video" && video["href"].end_with?(".mp4")
+        abort "Missing phase-field poster" unless video["data-poster"] && File.size?(File.join(root, video["data-poster"]))
+        abort "Premature video load" if home.at_css("video, source[src='#{video['href']}'], link[rel=preload][href='#{video['href']}']")
+      else
+        abort "Unexpected manuscript video" unless videos.empty?
+      end
     end
     if image
       abort "Manuscript preview mismatch" unless detail.at_css(".figure img")["src"] == image["src"]
@@ -135,6 +144,7 @@ entries.each do |row|
     if row["id"] == "fracture-toughness-model"
       abort "Incorrect submission" unless link.text == "A fracture toughness model for variably saturated clayey soils" && status == "Submitted to Journal of Engineering Mechanics"
     elsif row["id"] == "fracture-toughness-evolution"
+      abort "Missing locked simulation preview" unless image && image["src"].end_with?("/previews/phase-field.webp") && [card, detail].all? { |section| section.at_css(".locked-figure.locked-cover img") }
       abort "Incorrect phase-field authors" unless row.at_css(".authors").text == "Yang, Y., & Zhang, C.*" && detail.at_css(".authors").text == "Yuhan Yang & Chao Zhang*"
     elsif row["id"] == "differentiable-fem"
       abort "Use sentence case for the differentiable FEM manuscript" unless link.text == link.text.capitalize

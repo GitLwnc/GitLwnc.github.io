@@ -59,6 +59,7 @@
           media.playsInline = true;
           media.muted = true;
           media.setAttribute('aria-label', caption);
+          if (link.dataset.format) media.dataset.format = link.dataset.format;
           if (link.dataset.poster) media.poster = link.dataset.poster;
         } else if (panels) {
           // Each panel crops a different part of the same full-resolution figure.

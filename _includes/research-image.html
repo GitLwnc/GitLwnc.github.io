@@ -1,5 +1,5 @@
 {% if include.work.status != 'published' %}
-  <div class="figure locked-figure{% unless include.item.preview %} locked-placeholder{% endunless %}" role="img" aria-label="Locked manuscript preview. {{ include.item.alt | default: 'Figure not yet available.' | escape }}">
+  <div class="figure locked-figure{% unless include.item.preview %} locked-placeholder{% elsif include.item.preview_fit == 'cover' %} locked-cover{% endunless %}" role="img" aria-label="Locked manuscript preview. {{ include.item.alt | default: 'Figure not yet available.' | escape }}">
     {% if include.item.preview %}
       <img src="{{ include.item.preview | relative_url }}" alt="{{ include.item.alt | escape }}" width="{{ include.item.width }}" height="{{ include.item.height }}" decoding="sync" draggable="false">
     {% endif %}

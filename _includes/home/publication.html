@@ -10,10 +10,12 @@
     </p>
   </div>
   {% include research-image.html work=work item=item reserve=true thumbnail_url=item.thumbnail_url %}
-  {% if work.status == 'published' %}
+  {% if work.status == 'published' or item.video %}
     <div class="actions">
-      <a href="{{ work.paperurl }}" aria-label="Paper at DOI {{ work.doi }}">Paper ↗</a>
-      {% if work.data_url %}<a href="{{ work.data_url }}">Data ↗</a>{% endif %}
+      {% if work.status == 'published' %}
+        <a href="{{ work.paperurl }}" aria-label="Paper at DOI {{ work.doi }}">Paper ↗</a>
+        {% if work.data_url %}<a href="{{ work.data_url }}">Data ↗</a>{% endif %}
+      {% endif %}
       {% if item.video %}{% include video-link.html work=work item=item %}{% endif %}
     </div>
   {% endif %}

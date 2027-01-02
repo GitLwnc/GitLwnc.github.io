@@ -75,4 +75,14 @@
   width: 120
   height: 45
 - publication_id: fracture-toughness-evolution
+  figure_title: "Simulated desiccation cracking"
+  alt: "Detail of a simulated crack network in clay with highly heterogeneous tensile strength at the end of drying."
+  preview: /images/research/previews/phase-field.webp
+  preview_fit: cover
+  width: 120
+  height: 75
+  video: /images/research/phase-field-drying.mp4
+  video_poster: /images/research/phase-field-drying.webp
+  video_format: comparison
+  video_note: "From left to right, tensile strength heterogeneity increases from low (G5) to moderate (G4) to high (G3). The three simulations are aligned by water content and share the same damage scale."
   summary: "We use phase-field simulations to study how changes in fracture toughness affect crack initiation and growth during drying."
