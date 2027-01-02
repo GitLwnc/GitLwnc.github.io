@@ -1,11 +1,10 @@
 ---
 record_id: fracture-toughness-evolution
-title: "Role of fracture toughness evolution in desiccation cracking of clayey soils"
+title: "Role of fracture toughness evolution in desiccation cracking of clayey soils: a phase-field study"
 collection: publications
 category: manuscripts
 status: in_preparation
 display_order: 2
-working_title: true
 authors: "Yang, Y., & Zhang, C."
 full_author_names: ["Yuhan Yang", "Chao Zhang"]
 corresponding_authors: ["Zhang, C."]
